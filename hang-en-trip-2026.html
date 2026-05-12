@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hang En Cave Adventure - 2026 旅游手册</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1a472a 0%, #2d5f42 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+        }
+
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+        }
+
+        .dates {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            position: relative;
+            z-index: 1;
+            font-weight: 600;
+        }
+
+        section {
+            padding: 40px;
+            border-bottom: 1px solid #eee;
+        }
+
+        section:last-child {
+            border-bottom: none;
+        }
+
+        h2 {
+            color: #1a472a;
+            font-size: 2em;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        h3 {
+            color: #2d5f42;
+            font-size: 1.3em;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+        /* Timeline Styles */
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .timeline-item {
+            padding-left: 50px;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 30px;
+            height: 30px;
+            background: #667eea;
+            border-radius: 50%;
+            border: 4px solid white;
+            box-shadow: 0 0 0 3px #667eea;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: 14px;
+            top: 30px;
+            width: 2px;
+            height: 30px;
+            background: #ddd;
+        }
+
+        .timeline-item:last-child::after {
+            display: none;
+        }
+
+        .timeline-time {
+            font-weight: bold;
+            color: #667eea;
+            font-size: 1.1em;
+        }
+
+        .timeline-content {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 5px;
+            border-left: 3px solid #667eea;
+        }
+
+        /* Packing List */
+        .checklist {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .checklist-category {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .checklist-category h4 {
+            color: #2d5f42;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 0.95em;
+        }
+
+        .checklist-item::before {
+            content: '☐';
+            margin-right: 10px;
+            color: #667eea;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+
+        /* Tips */
+        .tips {
+            background: linear-gradient(135deg, #fff5e6 0%, #ffe8cc 100%);
+            padding: 25px;
+            border-radius: 8px;
+            border-left: 4px solid #ff9800;
+            margin: 20px 0;
+        }
+
+        .tips h4 {
+            color: #e65100;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .tips h4::before {
+            content: '💡';
+            margin-right: 10px;
+        }
+
+        /* Links Section */
+        .links {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .link-card {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            border-top: 3px solid #667eea;
+            transition: transform 0.3s;
+        }
+
+        .link-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .link-card a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .link-card a:hover {
+            text-decoration: underline;
+        }
+
+        .link-card p {
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        /* Map Placeholder */
+        .map-container {
+            background: #e8eaf6;
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            margin: 20px 0;
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .map-container p {
+            color: #666;
+            font-size: 1.1em;
+            margin-bottom: 15px;
+        }
+
+        .map-container a {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .map-container a:hover {
+            background: #5568d3;
+        }
+
+        /* Stats */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .stat-box .number {
+            font-size: 2em;
+            font-weight: bold;
+        }
+
+        .stat-box .label {
+            font-size: 0.85em;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+
+        /* Important Notes */
+        .important {
+            background: #ffebee;
+            border-left: 4px solid #f44336;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .important h4 {
+            color: #c62828;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .important h4::before {
+            content: '⚠️';
+            margin-right: 10px;
+        }
+
+        /* Photo Placeholder */
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .photo-placeholder {
+            background: linear-gradient(135deg, #ddd 0%, #aaa 100%);
+            aspect-ratio: 4/3;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 0.9em;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .photo-placeholder.large {
+            grid-column: 1 / -1;
+            aspect-ratio: 16/5;
+        }
+
+        /* Footer */
+        footer {
+            background: #f5f5f5;
+            padding: 30px 40px;
+            text-align: center;
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .container {
+                box-shadow: none;
+                border-radius: 0;
+            }
+
+            section {
+                page-break-inside: avoid;
+            }
+
+            .photo-placeholder {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+
+            .checklist, .links, .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .stat-box .number {
+                font-size: 1.5em;
+            }
+
+            section {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏔️ Hang En Cave Adventure</h1>
+            <p>阿帕拉契亚山脉的地心奇妙之旅</p>
+            <div class="dates">
+                <p>📅 2026年5月22日 - 5月26日</p>
+                <p>🎒 4天3夜 | 卧铺巴士 + 探险营地</p>
+            </div>
+        </header>
+
+        <!-- 完整行程表 -->
+        <section id="itinerary">
+            <h2>📍 完整行程表</h2>
+
+            <div class="timeline">
+                <!-- Day 0 -->
+                <div class="timeline-item">
+                    <div class="timeline-time">5月22日 (Friday) - 出发日</div>
+                    <div class="timeline-content">
+                        <p><strong>晚 7:30 PM</strong> | 河内 → Phong Nha</p>
+                        <p>Oxalis 团的卧铺巴士从河内出发，约8-9小时车程。在巴士上过夜，准备接下来的冒险。</p>
+                    </div>
+                </div>
+
+                <!-- Day 1 -->
+                <div class="timeline-item">
+                    <div class="timeline-time">5月23日 (Saturday) - Day 1: 深入隐藏山谷</div>
+                    <div class="timeline-content">
+                        <p><strong>07:30-08:00</strong> | Phong Nha 酒店接送 + Oxalis 安全说明</p>
+                        <p><strong>08:30-10:00</strong> | 丛林徒步 (1.5小时) - 沿着 Rào Thương 小溪</p>
+                        <p><strong>10:00-12:00</strong> | Ban Doong 少数民族村 - 休息、午餐</p>
+                        <p><strong>12:00-15:00</strong> | 最后的丛林冲刺 + 巨型入口 (3小时)</p>
+                        <p><strong>15:00-18:00</strong> | 攀爬巨石，到达营地</p>
+                        <p><strong>18:00+</strong> | 天然游泳池游泳、营地晚餐</p>
+                    </div>
+                </div>
+
+                <!-- Day 2 -->
+                <div class="timeline-item">
+                    <div class="timeline-time">5月24日 (Sunday) - Day 2: 探险与大爬升</div>
+                    <div class="timeline-content">
+                        <p><strong>08:00</strong> | 营地早餐</p>
+                        <p><strong>08:30-11:00</strong> | 洞穴深度探险 - 钟乳石、地下河、后房间</p>
+                        <p><strong>11:00-12:30</strong> | 地下河穿越，返回营地</p>
+                        <p><strong>12:30-14:30</strong> | 午餐 + 休息（腿会很酸）</p>
+                        <p><strong>14:30-17:00</strong> | <strong>Asom Challenge</strong> - 陡峭450m爬升 ⛰️</p>
+                        <p><strong>17:00-18:00</strong> | 冷啤酒 + 胜利庆祝</p>
+                        <p><strong>18:00</strong> | 返回 Phong Nha（晚宴）</p>
+                    </div>
+                </div>
+
+                <!-- Day 3 -->
+                <div class="timeline-item">
+                    <div class="timeline-time">5月25日 (Monday) - Day 3: 恢复日 + 周边游</div>
+                    <div class="timeline-content">
+                        <p><strong>推荐行程</strong>：乡村骑行 + 天堂洞</p>
+                        <p><strong>上午</strong> | Bồng Lai Valley 乡村骑行 - "冷啤酒酒吧" 烤鸡喝啤酒，Duck Stop 喂鸭子</p>
+                        <p><strong>下午</strong> | Paradise Cave (天堂洞) - 干洞木栈道，超美拍照点</p>
+                        <p><strong>晚上</strong> | Phong Nha 镇自由活动，准备返程</p>
+                    </div>
+                </div>
+
+                <!-- Day 4 -->
+                <div class="timeline-item">
+                    <div class="timeline-time">5月26日 (Tuesday) - 返程日</div>
+                    <div class="timeline-content">
+                        <p><strong>早 5:30 AM</strong> | 到达密顶车站</p>
+                        <p>卧铺巴士返程，冒险结束！</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 体力数据 -->
+        <section id="stats">
+            <h2>💪 Hang En 体力数据</h2>
+            <div class="stats">
+                <div class="stat-box">
+                    <div class="number">25km</div>
+                    <div class="label">丛林徒步总距离</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number">650m</div>
+                    <div class="label">爬升高度</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number">3km</div>
+                    <div class="label">洞穴探险</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number">45°</div>
+                    <div class="label">最大坡度</div>
+                </div>
+            </div>
+            <p style="margin-top: 20px; font-size: 0.95em; color: #666;">难度等级：<strong>中等偏高</strong> (Level 3/5) | 年龄要求：16-70岁 | 最多10人/团</p>
+        </section>
+
+        <!-- 地图 -->
+        <section id="map">
+            <h2>🗺️ 地点地图</h2>
+            <div class="map-container">
+                <p style="font-size: 1.3em; margin-bottom: 20px;">📌 Phong Nha-Ke Bang National Park, Quang Binh, Vietnam</p>
+                <p>点击下方查看 Google 地图的实时位置和导航</p>
+                <a href="https://www.google.com/maps/place/Hang+En+Cave/@17.3667,106.3167,12z" target="_blank">
+                    🗺️ 在 Google Maps 中打开
+                </a>
+                <p style="margin-top: 15px; font-size: 0.9em; color: #999;">主要位置：河内 → Dong Hoi (8-9小时) → Phong Nha (30分钟)</p>
+            </div>
+        </section>
+
+        <!-- 打包清单 -->
+        <section id="packing">
+            <h2>🎒 完整打包清单</h2>
+
+            <div class="important">
+                <h4>关键提示</h4>
+                <p>✅ <strong>防水装备必须</strong> - 多次过河，所有电子产品必须放防水袋</p>
+                <p>✅ <strong>好的登山鞋最重要</strong> - 这是唯一不能妥协的装备</p>
+                <p>✅ <strong>5月下旬很热</strong> - 防晒霜、虫子喷雾、帽子是救命稻草</p>
+            </div>
+
+            <h3>Oxalis 提供的装备</h3>
+            <div class="checklist">
+                <div class="checklist-category">
+                    <h4>🏕️ 营地装备</h4>
+                    <div class="checklist-item">帐篷</div>
+                    <div class="checklist-item">睡垫</div>
+                    <div class="checklist-item">睡袋</div>
+                    <div class="checklist-item">枕头</div>
+                </div>
+                <div class="checklist-category">
+                    <h4>⛑️ 安全装备</h4>
+                    <div class="checklist-item">头盔</div>
+                    <div class="checklist-item">头灯</div>
+                    <div class="checklist-item">手套</div>
+                    <div class="checklist-item">登山鞋 (36-44)</div>
+                </div>
+                <div class="checklist-category">
+                    <h4>🚰 日用/安全</h4>
+                    <div class="checklist-item">1L 水瓶</div>
+                    <div class="checklist-item">净水器</div>
+                    <div class="checklist-item">卫生纸 + 洗手液</div>
+                    <div class="checklist-item">充气垫圈（如用Oxalis鞋）</div>
+                </div>
+                <div class="checklist-category">
+                    <h4>🏥 应急</h4>
+                    <div class="checklist-item">急救包</div>
+                    <div class="checklist-item">防蚊液</div>
+                    <div class="checklist-item">卫星电话</div>
+                    <div class="checklist-item">T恤 / 速干衣</div>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 40px;">👕 你需要自己带的衣物</h3>
+            <div class="checklist">
+                <div class="checklist-category">
+                    <h4>徒步服装</h4>
+                    <div class="checklist-item">1-2件长袖速干衣</div>
+                    <div class="checklist-item">长裤速干登山裤</div>
+                    <div class="checklist-item">5月不需要防风夹克（很热）</div>
+                    <div class="checklist-item">2双厚登山袜</div>
+                </div>
+                <div class="checklist-category">
+                    <h4>营地服装</h4>
+                    <div class="checklist-item">长裤（睡觉防虫）</div>
+                    <div class="checklist-item">轻薄发热衣（早晚冷）</div>
+                    <div class="checklist-item">拖鞋或凉鞋（营地用）</div>
+                    <div class="checklist-item">泳衣</div>
+                </div>
+                <div class="checklist-category">
+                    <h4>背包 & 防水</h4>
+                    <div class="checklist-item">20-25L 登山背包</div>
+                    <div class="checklist-item">防水干袋 (15L)</div>
+                    <div class="checklist-item">防水袋 (电话/相机)</div>
+                    <div class="checklist-item">防雨罩</div>
+                </div>
+                <div class="checklist-category">
+                    <h4>个护 & 防晒</h4>
+                    <div class="checklist-item">防晒霜 SPF50+ (关键！)</div>
+                    <div class="checklist-item">虫子喷雾</div>
+                    <div class="checklist-item">帽子</div>
+                    <div class="checklist-item">墨镜</div>
+                </div>
+                <div class="checklist-category">
+                    <h4>个人卫生</h4>
+                    <div class="checklist-item">牙刷 + 牙膏</div>
+                    <div class="checklist-item">洗发水 + 沐浴露</div>
+                    <div class="checklist-item">毛巾</div>
+                    <div class="checklist-item">个人药物</div>
+                </div>
+                <div class="checklist-category">
+                    <h4>其他</h4>
+                    <div class="checklist-item">充电宝</div>
+                    <div class="checklist-item">护照 / ID</div>
+                    <div class="checklist-item">防滑贴 (起泡用)</div>
+                    <div class="checklist-item">相机 + 备用电池</div>
+                </div>
+            </div>
+
+            <div class="tips">
+                <h4>打包技巧</h4>
+                <p>• <strong>背包重量控制在 12-15kg 以内</strong> - 每公斤都会让你在Day 2崩溃</p>
+                <p>• <strong>不要带纯棉衣服</strong> - 会吸水且干得慢，只带速干面料</p>
+                <p>• <strong>防晒必须够</strong> - 5月越南紫外线会把你烤焦，这不是玩笑</p>
+                <p>• <strong>电子产品全部防水</strong> - 3次过河，一个失误就是毁灭</p>
+                <p>• <strong>带比你想的多50%的水</strong> - 丛林里很干渴，1L 根本不够</p>
+            </div>
+        </section>
+
+        <!-- 旅行贴士 -->
+        <section id="tips">
+            <h2>💡 越南 Hang En 旅行贴士</h2>
+
+            <h3>🏥 身体准备</h3>
+            <div class="tips">
+                <h4>体能要求</h4>
+                <p>这不是"看洞穴的散步"。Day 2 的 450m Asom Challenge 爬升会让你感觉腿要断了。建议提前2-3周开始：</p>
+                <p>• 每周 3x 楼梯/山坡训练</p>
+                <p>• 长距离步行（10+ 公里）</p>
+                <p>• 腿部拉伸（登山最重要的）</p>
+            </div>
+
+            <div class="tips">
+                <h4>常见问题 & 解决</h4>
+                <p>❓ <strong>膝盖会很疼吗？</strong> | 会。带登山杖，缓解 30-40% 压力</p>
+                <p>❓ <strong>会掉队吗？</strong> | Guide 会等你，但心态很重要。别太在意速度</p>
+                <p>❓ <strong>睡眠会很难吗？</strong> | 第一晚会很兴奋，带耳塞有帮助</p>
+                <p>❓ <strong>吃的会很差吗？</strong> | Oxalis 的食物其实不错，而且你会饿到吃什么都香</p>
+            </div>
+
+            <h3>🇻🇳 越南实用信息</h3>
+            <div class="tips">
+                <h4>货币 & 支付</h4>
+                <p>越南盾 (VND) - 1 USD ≈ 24,500 VND</p>
+                <p>• Phong Nha 小镇有 ATM，最好带足现金</p>
+                <p>• 美元在越南也能用，但汇率不好</p>
+                <p>• 团费应该已包含所有食宿，但准备 $50-100 小费给 Guide</p>
+            </div>
+
+            <div class="tips">
+                <h4>气候 & 虫子</h4>
+                <p>• 5月下旬：27-32°C，湿度 80%+（又热又潮）</p>
+                <p>• <strong>蚂蟥很常见</strong> - 不会让你死，但会吸血。盐或虫子喷雾可以赶走</p>
+                <p>• <strong>蛇</strong> - 极少见，但穿高腰靴不要穿拖鞋</p>
+                <p>• <strong>蚊子</strong> - 晚上会很多，虫子喷雾必须</p>
+            </div>
+
+            <h3>📸 摄影热点</h3>
+            <div class="tips">
+                <h4>不要错过的照片</h4>
+                <p>📸 <strong>Hang En 巨型入口</strong> - 光线最好的时间是下午 3-4 点</p>
+                <p>📸 <strong>营地阳光束</strong> - 早上日出，光线穿过洞穴顶部，这是 Hang En 的标志照片</p>
+                <p>📸 <strong>天堂洞（Day 3）</strong> - 完全不同的洞穴，干燥、有钟乳石，拍照很美</p>
+                <p>📸 <strong>乡村生活（Day 3）</strong> - Ban Doong 村民、稻田、水牛 = 超authentic越南</p>
+            </div>
+        </section>
+
+        <!-- 重要提醒 -->
+        <section id="important">
+            <h2>⚠️ 重要提醒</h2>
+
+            <div class="important">
+                <h4>出发前必读</h4>
+                <p>✅ <strong>签署免责书</strong> - 这不是什么可怕的东西，只是法律保护</p>
+                <p>✅ <strong>诚实健康申报</strong> - 如果有心脏病、膝盖伤、恐高症，一定要告诉 Oxalis</p>
+                <p>✅ <strong>购买旅游保险</strong> - 特别是包含高风险活动的那种</p>
+                <p>✅ <strong>告知家人你的行程</strong> - 给紧急联系人 Oxalis 的电话号码</p>
+            </div>
+
+            <div class="important">
+                <h4>安全守则</h4>
+                <p>⚠️ <strong>随时听 Guide 的话</strong> - 他们见过千人次，知道什么时候危险</p>
+                <p>⚠️ <strong>别离开队伍</strong> - 丛林很容易迷路，即使你觉得自己"很擅长登山"</p>
+                <p>⚠️ <strong>别喝未经过滤的水</strong> - 即使看起来很干净</p>
+                <p>⚠️ <strong>头盔和手套不要嫌烦</strong> - 这两样会救你的命</p>
+            </div>
+
+            <div class="important">
+                <h4>如果天气太差？</h4>
+                <p>Oxalis 可能会 <strong>取消或改期</strong> 如果有：</p>
+                <p>• 暴雨导致河水泛滥</p>
+                <p>• 能见度太低</p>
+                <p>• 洞穴内水位过高</p>
+                <p>这是好事，不是坏事。生命安全 &gt; 冒险</p>
+            </div>
+        </section>
+
+        <!-- 相关链接 -->
+        <section id="links">
+            <h2>🔗 相关链接 & 资源</h2>
+
+            <div class="links">
+                <div class="link-card">
+                    <a href="https://www.oxalis.com.vn/cave-tours/hang-en" target="_blank">
+                        🏢 Oxalis 官方网站
+                    </a>
+                    <p>查看最新价格、日期、行程确认</p>
+                </div>
+
+                <div class="link-card">
+                    <a href="https://www.oxalis.com.vn/cave-tours/hang-en/faqs" target="_blank">
+                        ❓ Hang En 常见问题
+                    </a>
+                    <p>Oxalis 官方 FAQ，回答各种细节</p>
+                </div>
+
+                <div class="link-card">
+                    <a href="https://www.google.com/maps/place/Hang+En+Cave/@17.3667,106.3167,12z" target="_blank">
+                        🗺️ Google Maps 地点
+                    </a>
+                    <p>洞穴确切位置和导航</p>
+                </div>
+
+                <div class="link-card">
+                    <a href="https://www.roughguides.com/vietnam/" target="_blank">
+                        📖 Rough Guide: 越南
+                    </a>
+                    <p>越南旅行完整指南（英文）</p>
+                </div>
+
+                <div class="link-card">
+                    <a href="https://www.xe.com/currency_converter/convert/?Amount=1&From=USD&To=VND" target="_blank">
+                        💱 USD to VND 汇率转换
+                    </a>
+                    <p>实时汇率，方便预算</p>
+                </div>
+
+                <div class="link-card">
+                    <a href="https://www.google.com/maps/dir/Hanoi/Phong+Nha+Ke+Bang+National+Park" target="_blank">
+                        🚌 河内到峰牙路线规划
+                    </a>
+                    <p>巴士、火车、自驾各种选项</p>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 40px;">📱 联系信息</h3>
+            <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; margin-top: 20px;">
+                <p><strong>Oxalis Adventure</strong></p>
+                <p>📧 <a href="mailto:info@oxalis.com.vn">info@oxalis.com.vn</a></p>
+                <p>📞 +84 232 3 677 667 (Phong Nha Office)</p>
+                <p>🌐 <a href="https://www.oxalis.com.vn" target="_blank">www.oxalis.com.vn</a></p>
+                <p style="margin-top: 15px; font-size: 0.9em; color: #666;">建议存下这些号码，以防万一</p>
+            </div>
+        </section>
+
+        <!-- 最后的话 -->
+        <section style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; text-align: center;">
+            <h2 style="color: white; border-bottom: 2px solid rgba(255,255,255,0.3);">祝你冒险愉快！ 🏔️</h2>
+            <p style="font-size: 1.1em; margin-top: 20px; line-height: 1.8;">
+                Hang En 不只是一个洞穴，<br>
+                这是一次推动自己极限的冒险，<br>
+                一次深入地球心脏的探索。<br>
+                <br>
+                <strong>Day 2 的 Asom Challenge 会很难，<br>
+                但那一刻你到达山顶，<br>
+                所有的疼痛都值得了。</strong>
+            </p>
+            <p style="margin-top: 25px; font-size: 0.95em; opacity: 0.9;">
+                记住：你不是一个人。你的朋友们就在身边。<br>
+                Guide 已经带过千人次。你一定可以的。
+            </p>
+        </section>
+
+        <footer>
+            <p>📄 Hang En Cave Adventure 2026 - 旅游手册</p>
+            <p>最后更新：2026年5月12日 | 推荐在打印前预览页面设置</p>
+            <p style="margin-top: 10px; font-size: 0.85em;">💌 提示：保存此页面为 PDF（Ctrl+P / Cmd+P），随时可以离线查看</p>
+        </footer>
+    </div>
+</body>
+</html>

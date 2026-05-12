@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hang En Cave Adventure - Travel Guide 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1a472a 0%, #2d5f42 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+        }
+
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+        }
+
+        .dates {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            position: relative;
+            z-index: 1;
+            font-weight: 600;
+        }
+
+        section {
+            padding: 40px;
+            border-bottom: 1px solid #eee;
+        }
+
+        section:last-child {
+            border-bottom: none;
+        }
+
+        h2 {
+            color: #1a472a;
+            font-size: 2em;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        h3 {
+            color: #2d5f42;
+            font-size: 1.3em;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+        /* Timeline Styles */
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .timeline-item {
+            padding-left: 50px;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 30px;
+            height: 30px;
+            background: #667eea;
+            border-radius: 50%;
+            border: 4px solid white;
+            box-shadow: 0 0 0 3px #667eea;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: 14px;
+            top: 30px;
+            width: 2px;
+            height: 30px;
+            background: #ddd;
+        }
+
+        .timeline-item:last-child::after {
+            display: none;
+        }
+
+        .timeline-time {
+            font-weight: bold;
+            color: #667eea;
+            font-size: 1.1em;
+        }
+
+        .timeline-content {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 5px;
+            border-left: 3px solid #667eea;
+        }
+
+        /* Packing List */
+        .checklist {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .checklist-category {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .checklist-category h4 {
+            color: #2d5f42;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 0.95em;
+        }
+
+        .checklist-item::before {
+            content: '☐';
+            margin-right: 10px;
+            color: #667eea;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+
+        /* Tips */
+        .tips {
+            background: linear-gradient(135deg, #fff5e6 0%, #ffe8cc 100%);
+            padding: 25px;
+            border-radius: 8px;
+            border-left: 4px solid #ff9800;
+            margin: 20px 0;
+        }
+
+        .tips h4 {
+            color: #e65100;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .tips h4::before {
+            content: '💡';
+            margin-right: 10px;
+        }
+
+        /* Links Section */
+        .links {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .link-card {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            border-top: 3px solid #667eea;
+            transition: transform 0.3s;
+        }
+
+        .link-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .link-card a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .link-card a:hover {
+            text-decoration: underline;
+        }
+
+        .link-card p {
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        /* Map Placeholder */
+        .map-container {
+            background: #e8eaf6;
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            margin: 20px 0;
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .map-container p {
+            color: #666;
+            font-size: 1.1em;
+            margin-bottom: 15px;
+        }
+
+        .map-container a {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .map-container a:hover {
+            background: #5568d3;
+        }
+
+        /* Stats */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .stat-box .number {
+            font-size: 2em;
+            font-weight: bold;
+        }
+
+        .stat-box .label {
+            font-size: 0.85em;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+
+        /* Important Notes */
+        .important {
+            background: #ffebee;
+            border-left: 4px solid #f44336;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .important h4 {
+            color: #c62828;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .important h4::before {
+            content: '⚠️';
+            margin-right: 10px;
+        }
+
+        /* Photo Placeholder */
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .photo-placeholder {
+            background: linear-gradient(135deg, #ddd 0%, #aaa 100%);
+            aspect-ratio: 4/3;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 0.9em;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .photo-placeholder.large {
+            grid-column: 1 / -1;
+            aspect-ratio: 16/5;
+        }
+
+        /* Footer */
+        footer {
+            background: #f5f5f5;
+            padding: 30px 40px;
+            text-align: center;
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .container {
+                box-shadow: none;
+                border-radius: 0;
+            }
+
+            section {
+                page-break-inside: avoid;
+            }
+
+            .photo-placeholder {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+
+            .checklist, .links, .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .stat-box .number {
+                font-size: 1.5em;
+            }
+
+            section {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏔️ Hang En Cave Adventure</h1>
+            <p>A Journey into the Heart of Vietnam</p>
+            <div class="dates">
+                <p>📅 May 22 - May 26, 2026</p>
+                <p>🎒 4 Days | 3 Nights | Sleeper Bus + Cave Camping</p>
+            </div>
+        </header>
+
+        <!-- Complete Itinerary -->
+        <section id="itinerary">
+            <h2>📍 Complete Itinerary</h2>
+
+            <div class="timeline">
+                <!-- Day 0 -->
+                <div class="timeline-item">
+                    <div class="timeline-time">May 22 (Friday) - Departure Day</div>
+                    <div class="timeline-content">
+                        <p><strong>7:30 PM</strong> | Hanoi → Phong Nha</p>
+                        <p>Board Oxalis sleeper bus from Hanoi. Overnight journey (approximately 8-9 hours). Get comfortable, this is your bed for the night!</p>
+                    </div>
+                </div>
+
+                <!-- Day 1 -->
+                <div class="timeline-item">
+                    <div class="timeline-time">May 23 (Saturday) - Day 1: Descent into the Hidden Valley</div>
+                    <div class="timeline-content">
+                        <p><strong>7:30-8:00 AM</strong> | Hotel pickup in Phong Nha + Safety briefing at Oxalis office</p>
+                        <p><strong>8:30-10:00 AM</strong> | Jungle trek (1.5 hours) along Rào Thương stream</p>
+                        <p><strong>10:00 AM-12:00 PM</strong> | Ban Doong village (minority ethnic village) - Rest & lunch</p>
+                        <p><strong>12:00-3:00 PM</strong> | Final jungle push + arrival at giant entrance (3 hours)</p>
+                        <p><strong>3:00-6:00 PM</strong> | Boulder scrambling to reach campsite</p>
+                        <p><strong>6:00 PM+</strong> | Natural swimming pool, camp dinner & bonfire</p>
+                    </div>
+                </div>
+
+                <!-- Day 2 -->
+                <div class="timeline-item">
+                    <div class="timeline-time">May 24 (Sunday) - Day 2: Exploration & The Great Climb</div>
+                    <div class="timeline-content">
+                        <p><strong>8:00 AM</strong> | Camp breakfast</p>
+                        <p><strong>8:30-11:00 AM</strong> | Deep cave exploration - stalactites, underground rivers, back chambers</p>
+                        <p><strong>11:00 AM-12:30 PM</strong> | Underground river crossing, return to camp</p>
+                        <p><strong>12:30-2:30 PM</strong> | Lunch & rest (your legs will be SORE)</p>
+                        <p><strong>2:30-5:00 PM</strong> | <strong>Asom Challenge</strong> - Steep 450m ascent ⛰️ (The hardest part!)</p>
+                        <p><strong>5:00-6:00 PM</strong> | Cold beer celebration & victory photos</p>
+                        <p><strong>6:00 PM</strong> | Return to Phong Nha (dinner on the way)</p>
+                    </div>
+                </div>
+
+                <!-- Day 3 -->
+                <div class="timeline-item">
+                    <div class="timeline-time">May 25 (Monday) - Day 3: Recovery Day + Quang Binh Exploration</div>
+                    <div class="timeline-content">
+                        <p><strong>Recommended Itinerary</strong>: Countryside cycling + Paradise Cave</p>
+                        <p><strong>Morning</strong> | Bồng Lai Valley rural cycling - "The Pub with Cold Beer" (grilled chicken & beer), Duck Stop (feed ducks & water buffalo)</p>
+                        <p><strong>Afternoon</strong> | Paradise Cave (Thien Duong) - Dry cave, wooden boardwalks, stunning photography spots</p>
+                        <p><strong>Evening</strong> | Free time in Phong Nha town, prepare for departure</p>
+                    </div>
+                </div>
+
+                <!-- Day 4 -->
+                <div class="timeline-item">
+                    <div class="timeline-time">May 26 (Tuesday) - Return Day</div>
+                    <div class="timeline-content">
+                        <p><strong>5:30 AM</strong> | Arrive at Mi Top Station</p>
+                        <p>Adventure complete! Sleeper bus journey home with unforgettable memories.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Physical Stats -->
+        <section id="stats">
+            <h2>💪 Hang En Physical Requirements</h2>
+            <div class="stats">
+                <div class="stat-box">
+                    <div class="number">25km</div>
+                    <div class="label">Jungle Trekking</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number">650m</div>
+                    <div class="label">Elevation Gain</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number">3km</div>
+                    <div class="label">Cave Exploration</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number">45°</div>
+                    <div class="label">Max Slope</div>
+                </div>
+            </div>
+            <p style="margin-top: 20px; font-size: 0.95em; color: #666;">Difficulty: <strong>Moderate to High (Level 3/5)</strong> | Age: 16-70 | Group size: Max 10 people</p>
+        </section>
+
+        <!-- Map -->
+        <section id="map">
+            <h2>🗺️ Location Map</h2>
+            <div class="map-container">
+                <p style="font-size: 1.3em; margin-bottom: 20px;">📌 Phong Nha-Ke Bang National Park, Quang Binh, Vietnam</p>
+                <p>Click below to view real-time location & navigation</p>
+                <a href="https://www.google.com/maps/place/Hang+En+Cave/@17.3667,106.3167,12z" target="_blank">
+                    🗺️ Open in Google Maps
+                </a>
+                <p style="margin-top: 15px; font-size: 0.9em; color: #999;">Route: Hanoi → Dong Hoi (8-9 hrs) → Phong Nha (30 mins)</p>
+            </div>
+        </section>
+
+        <!-- Packing List -->
+        <section id="packing">
+            <h2>🎒 Complete Packing Checklist</h2>
+
+            <div class="important">
+                <h4>Critical Tips</h4>
+                <p>✅ <strong>Waterproof gear is ESSENTIAL</strong> - You'll cross rivers multiple times. All electronics must be in waterproof bags.</p>
+                <p>✅ <strong>Good trekking shoes are NON-NEGOTIABLE</strong> - This is the one thing you cannot compromise on.</p>
+                <p>✅ <strong>May is HOT</strong> - Sunscreen, insect spray, and a hat will save your life.</p>
+            </div>
+
+            <h3>Equipment Provided by Oxalis</h3>
+            <div class="checklist">
+                <div class="checklist-category">
+                    <h4>🏕️ Camping Gear</h4>
+                    <div class="checklist-item">Tent</div>
+                    <div class="checklist-item">Sleeping mat</div>
+                    <div class="checklist-item">Sleeping bag</div>
+                    <div class="checklist-item">Pillow</div>
+                </div>
+                <div class="checklist-category">
+                    <h4>⛑️ Safety Equipment</h4>
+                    <div class="checklist-item">Helmet</div>
+                    <div class="checklist-item">Headlamp</div>
+                    <div class="checklist-item">Gloves</div>
+                    <div class="checklist-item">Trekking shoes (sizes 36-44)</div>
+                </div>
+                <div class="checklist-category">
+                    <h4>🚰 Essentials</h4>
+                    <div class="checklist-item">1L water bottle</div>
+                    <div class="checklist-item">Water filter</div>
+                    <div class="checklist-item">Toilet paper & hand soap</div>
+                    <div class="checklist-item">Insole pads (if using Oxalis shoes)</div>
+                </div>
+                <div class="checklist-category">
+                    <h4>🏥 Emergency</h4>
+                    <div class="checklist-item">First aid kit</div>
+                    <div class="checklist-item">Insect spray</div>
+                    <div class="checklist-item">Satellite phone</div>
+                    <div class="checklist-item">Extra t-shirt</div>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 40px;">👕 Clothing You Must Bring</h3>
+            <div class="checklist">
+                <div class="checklist-category">
+                    <h4>Trekking Clothes</h4>
+                    <div class="checklist-item">1-2 long-sleeve quick-dry shirts</div>
+                    <div class="checklist-item">Long trekking pants (quick-dry)</div>
+                    <div class="checklist-item">May is hot - no windbreaker needed</div>
+                    <div class="checklist-item">2 pairs thick hiking socks</div>
+                </div>
+                <div class="checklist-category">
+                    <h4>Camp Clothes</h4>
+                    <div class="checklist-item">Long pants (sleep protection)</div>
+                    <div class="checklist-item">Lightweight thermal layer</div>
+                    <div class="checklist-item">Sandals/flip-flops (camp use)</div>
+                    <div class="checklist-item">Swimsuit</div>
+                </div>
+                <div class="checklist-category">
+                    <h4>Backpack & Waterproofing</h4>
+                    <div class="checklist-item">20-25L trekking backpack</div>
+                    <div class="checklist-item">Waterproof dry bag (15L)</div>
+                    <div class="checklist-item">Waterproof pouch (phone/camera)</div>
+                    <div class="checklist-item">Rain cover</div>
+                </div>
+                <div class="checklist-category">
+                    <h4>Sun & Insect Protection</h4>
+                    <div class="checklist-item">Sunscreen SPF 50+ (CRUCIAL!)</div>
+                    <div class="checklist-item">Insect repellent spray</div>
+                    <div class="checklist-item">Hat/cap</div>
+                    <div class="checklist-item">Sunglasses</div>
+                </div>
+                <div class="checklist-category">
+                    <h4>Hygiene</h4>
+                    <div class="checklist-item">Toothbrush & toothpaste</div>
+                    <div class="checklist-item">Shampoo & body wash</div>
+                    <div class="checklist-item">Bath towel</div>
+                    <div class="checklist-item">Personal medications</div>
+                </div>
+                <div class="checklist-category">
+                    <h4>Miscellaneous</h4>
+                    <div class="checklist-item">Power bank</div>
+                    <div class="checklist-item">Passport/ID</div>
+                    <div class="checklist-item">Blister prevention tape</div>
+                    <div class="checklist-item">Camera + spare battery</div>
+                </div>
+            </div>
+
+            <div class="tips">
+                <h4>Packing Pro Tips</h4>
+                <p>• <strong>Keep backpack weight under 12-15kg</strong> - Every kilo matters on Day 2</p>
+                <p>• <strong>NO PURE COTTON</strong> - Only quick-dry fabrics. Cotton absorbs water and won't dry.</p>
+                <p>• <strong>Sunscreen is NON-NEGOTIABLE</strong> - Vietnam in May has intense UV. Bring way more than you think you need.</p>
+                <p>• <strong>Waterproof EVERYTHING</strong> - You'll cross rivers 3+ times. One mistake = ruined electronics.</p>
+                <p>• <strong>Bring 50% more water than planned</strong> - The jungle is hot and dry. 1L won't cut it.</p>
+            </div>
+        </section>
+
+        <!-- Travel Tips -->
+        <section id="tips">
+            <h2>💡 Hang En Adventure Tips</h2>
+
+            <h3>🏥 Physical Preparation</h3>
+            <div class="tips">
+                <h4>Fitness Requirements</h4>
+                <p>This is NOT a casual cave walk. Day 2's 450m Asom Challenge climb will test your limits. Prepare 2-3 weeks in advance:</p>
+                <p>• 3x per week: Stair/hill training</p>
+                <p>• Long-distance hiking (10+ km)</p>
+                <p>• Leg stretching (most important!)</p>
+            </div>
+
+            <div class="tips">
+                <h4>Common Questions & Answers</h4>
+                <p>❓ <strong>Will my knees hurt?</strong> | Yes. Bring trekking poles to reduce 30-40% of knee stress.</p>
+                <p>❓ <strong>Will I fall behind the group?</strong> | Guides will wait for you. Don't worry about pace - just focus on finishing.</p>
+                <p>❓ <strong>Can I sleep in a cave?</strong> | First night in a cave is exciting, not scary. Bring earplugs if you're a light sleeper.</p>
+                <p>❓ <strong>Is the food good?</strong> | Oxalis food is surprisingly good. You'll be hungry enough to eat anything anyway!</p>
+            </div>
+
+            <h3>🇻🇳 Vietnam Essentials</h3>
+            <div class="tips">
+                <h4>Currency & Money</h4>
+                <p>Vietnamese Dong (VND) - 1 USD ≈ 24,500 VND</p>
+                <p>• ATMs available in Phong Nha town - bring cash</p>
+                <p>• USD is accepted but exchange rate is poor</p>
+                <p>• Tour fee usually includes meals/lodging. Budget $50-100 for guide tips</p>
+            </div>
+
+            <div class="tips">
+                <h4>Weather & Wildlife</h4>
+                <p>• <strong>May weather</strong>: 27-32°C (80-90°F), extremely humid</p>
+                <p>• <strong>Leeches</strong> - Common but harmless. Salt or insect spray removes them.</p>
+                <p>• <strong>Snakes</strong> - Extremely rare. Wear high-top boots, not sandals.</p>
+                <p>• <strong>Mosquitoes</strong> - Heavy in evenings. Insect spray is essential.</p>
+            </div>
+
+            <h3>📸 Photography Highlights</h3>
+            <div class="tips">
+                <h4>Don't Miss These Photos</h4>
+                <p>📸 <strong>Giant Hang En Entrance</strong> - Best light: 3-4 PM afternoon</p>
+                <p>📸 <strong>Sunrise Light Beams</strong> - Golden rays pierce through cave ceiling = iconic Hang En shot</p>
+                <p>📸 <strong>Paradise Cave (Day 3)</strong> - Completely different cave, dry with beautiful stalactites</p>
+                <p>📸 <strong>Rural Vietnam (Day 3)</strong> - Ban Doong village, rice fields, water buffalo = authentic Vietnam</p>
+            </div>
+        </section>
+
+        <!-- Important Reminders -->
+        <section id="important">
+            <h2>⚠️ Important Reminders</h2>
+
+            <div class="important">
+                <h4>Before You Go</h4>
+                <p>✅ <strong>Sign liability waiver</strong> - Standard legal protection, nothing scary</p>
+                <p>✅ <strong>Be honest about health</strong> - Tell Oxalis about heart conditions, knee injuries, fear of heights</p>
+                <p>✅ <strong>Get travel insurance</strong> - Especially coverage for adventure activities</p>
+                <p>✅ <strong>Tell someone your plans</strong> - Give family Oxalis contact number</p>
+            </div>
+
+            <div class="important">
+                <h4>Safety Rules</h4>
+                <p>⚠️ <strong>Always listen to your guide</strong> - They've led thousands of people. They know what's dangerous.</p>
+                <p>⚠️ <strong>Never leave the group</strong> - Jungle is easy to get lost in, even for experienced hikers</p>
+                <p>⚠️ <strong>Don't drink unfiltered water</strong> - Even if it looks clean</p>
+                <p>⚠️ <strong>Wear helmet and gloves</strong> - These save lives. Stop complaining about them.</p>
+            </div>
+
+            <div class="important">
+                <h4>What If Weather is Bad?</h4>
+                <p>Oxalis might <strong>cancel or reschedule</strong> if there's:</p>
+                <p>• Heavy rain causing river flooding</p>
+                <p>• Poor visibility in cave</p>
+                <p>• Water level too high inside cave</p>
+                <p>This is GOOD, not bad. Your safety > adventure</p>
+            </div>
+        </section>
+
+        <!-- Useful Links -->
+        <section id="links">
+            <h2>🔗 Resources & Links</h2>
+
+            <div class="links">
+                <div class="link-card">
+                    <a href="https://www.oxalis.com.vn/cave-tours/hang-en" target="_blank">
+                        🏢 Oxalis Official Website
+                    </a>
+                    <p>Check pricing, dates, and confirm your booking</p>
+                </div>
+
+                <div class="link-card">
+                    <a href="https://www.oxalis.com.vn/cave-tours/hang-en/faqs" target="_blank">
+                        ❓ Hang En FAQ
+                    </a>
+                    <p>Official answers to detailed questions</p>
+                </div>
+
+                <div class="link-card">
+                    <a href="https://www.google.com/maps/place/Hang+En+Cave/@17.3667,106.3167,12z" target="_blank">
+                        🗺️ Google Maps Location
+                    </a>
+                    <p>Exact cave coordinates and navigation</p>
+                </div>
+
+                <div class="link-card">
+                    <a href="https://www.roughguides.com/vietnam/" target="_blank">
+                        📖 Rough Guide: Vietnam
+                    </a>
+                    <p>Comprehensive Vietnam travel guide</p>
+                </div>
+
+                <div class="link-card">
+                    <a href="https://www.xe.com/currency_converter/convert/?Amount=1&From=USD&To=VND" target="_blank">
+                        💱 USD to VND Currency Converter
+                    </a>
+                    <p>Real-time exchange rates</p>
+                </div>
+
+                <div class="link-card">
+                    <a href="https://www.google.com/maps/dir/Hanoi/Phong+Nha+Ke+Bang+National+Park" target="_blank">
+                        🚌 Hanoi to Phong Nha Route
+                    </a>
+                    <p>Bus, train, and driving options</p>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 40px;">📱 Contact Information</h3>
+            <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; margin-top: 20px;">
+                <p><strong>Oxalis Adventure</strong></p>
+                <p>📧 <a href="mailto:info@oxalis.com.vn">info@oxalis.com.vn</a></p>
+                <p>📞 +84 232 3 677 667 (Phong Nha Office)</p>
+                <p>🌐 <a href="https://www.oxalis.com.vn" target="_blank">www.oxalis.com.vn</a></p>
+                <p style="margin-top: 15px; font-size: 0.9em; color: #666;">Save these contacts - you might need them!</p>
+            </div>
+        </section>
+
+        <!-- Final Message -->
+        <section style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; text-align: center;">
+            <h2 style="color: white; border-bottom: 2px solid rgba(255,255,255,0.3);">Let's Make This Adventure Unforgettable! 🏔️</h2>
+            <p style="font-size: 1.1em; margin-top: 20px; line-height: 1.8;">
+                Hang En isn't just a cave.<br>
+                It's pushing your limits,<br>
+                exploring Earth's depths,<br>
+                and discovering your strength.<br>
+                <br>
+                <strong>Day 2's Asom Challenge will be HARD.<br>
+                But when you reach the summit,<br>
+                every ounce of pain becomes triumph.</strong>
+            </p>
+            <p style="margin-top: 25px; font-size: 0.95em; opacity: 0.9;">
+                You're not alone. Your friends are with you.<br>
+                Your guide has done this a thousand times.<br>
+                You've got this. 💪
+            </p>
+        </section>
+
+        <footer>
+            <p>📄 Hang En Cave Adventure 2026 - Travel Guide</p>
+            <p>Last updated: May 12, 2026 | Tip: Save as PDF (Ctrl+P / Cmd+P) for offline access</p>
+            <p style="margin-top: 10px; font-size: 0.85em;">📱 Share with your adventure buddy and stay prepared!</p>
+        </footer>
+    </div>
+</body>
+</html>
